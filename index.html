@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaniya Roy — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sage:#b6c4a4;
+    --sage-deep:#94a684;
+    --sage-pale:#dde6d3;
+    --pink:#f6cbd8;
+    --pink-deep:#e8a7bd;
+    --cream:#fbf9f3;
+    --ink:#3f4a37;
+    --ink-soft:#5e6b53;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:'Quicksand', sans-serif;
+    background:var(--sage);
+    color:var(--ink);
+    line-height:1.7;
+    scroll-behavior:smooth;
+  }
+
+  h1,h2,h3{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(182,196,164,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--sage-deep);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1rem 6%;
+  }
+
+  .logo{
+    font-family:'Fredoka', sans-serif;
+    font-size:1.4rem;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:0.5px;
+  }
+  .logo span{color:var(--pink-deep);}
+
+  .nav-links{
+    display:flex;
+    gap:1.8rem;
+    list-style:none;
+    flex-wrap:wrap;
+  }
+  .nav-links a{
+    color:var(--ink);
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.95rem;
+    padding:0.3rem 0.1rem;
+    border-bottom:2px solid transparent;
+    transition:border-color 0.25s, color 0.25s;
+  }
+  .nav-links a:hover, .nav-links a:focus{
+    border-color:var(--pink-deep);
+    color:var(--pink-deep);
+  }
+
+  .nav-toggle{
+    display:none;
+    background:none;
+    border:none;
+    font-size:1.6rem;
+    cursor:pointer;
+    color:var(--ink);
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    text-align:center;
+    padding:4.5rem 6% 5rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-60px; right:-60px;
+    width:220px; height:220px;
+    background:var(--pink);
+    border-radius:50%;
+    opacity:0.55;
+    z-index:0;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-80px; left:-80px;
+    width:260px; height:260px;
+    background:var(--sage-pale);
+    border-radius:50%;
+    opacity:0.55;
+    z-index:0;
+  }
+  .hero-content{position:relative; z-index:1;}
+
+  .hero-emoji{font-size:3rem; display:block; margin-bottom:0.5rem;}
+
+  .hero h1{
+    font-size:clamp(2.2rem, 6vw, 3.6rem);
+    color:var(--ink);
+    margin-bottom:0.6rem;
+  }
+  .hero h1 .accent{color:var(--pink-deep);}
+
+  .hero p{
+    max-width:620px;
+    margin:0 auto;
+    font-size:1.1rem;
+    color:var(--ink-soft);
+  }
+
+  .hero-tags{
+    margin-top:1.6rem;
+    display:flex;
+    justify-content:center;
+    gap:0.6rem;
+    flex-wrap:wrap;
+  }
+  .tag{
+    background:var(--cream);
+    color:var(--ink);
+    padding:0.4rem 1rem;
+    border-radius:999px;
+    font-size:0.85rem;
+    font-weight:600;
+    box-shadow:0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  /* ===== SECTIONS ===== */
+  section{
+    padding:4rem 6%;
+    max-width:980px;
+    margin:0 auto;
+  }
+
+  .section-header{
+    display:flex;
+    align-items:center;
+    gap:0.7rem;
+    margin-bottom:1.4rem;
+  }
+  .section-header .icon{
+    font-size:1.8rem;
+    background:var(--cream);
+    width:3rem; height:3rem;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%;
+    box-shadow:0 2px 8px rgba(0,0,0,0.07);
+    flex-shrink:0;
+  }
+  .section-header h2{
+    font-size:clamp(1.5rem, 4vw, 2.1rem);
+    color:var(--ink);
+  }
+
+  .card{
+    background:var(--cream);
+    border-radius:20px;
+    padding:2rem;
+    box-shadow:0 4px 16px rgba(63,74,55,0.08);
+  }
+
+  .card p{margin-bottom:1rem; color:var(--ink-soft);}
+  .card p:last-child{margin-bottom:0;}
+
+  /* alternating section tint */
+  .alt{
+    background:rgba(255,255,255,0.18);
+    border-radius:28px;
+  }
+
+  /* ===== ACHIEVEMENTS GRID ===== */
+  .achieve-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1.2rem;
+  }
+  .achieve-card{
+    background:var(--cream);
+    border-radius:16px;
+    padding:1.4rem;
+    box-shadow:0 4px 12px rgba(63,74,55,0.07);
+    border-left:5px solid var(--pink-deep);
+  }
+  .achieve-card h3{
+    font-size:1.05rem;
+    margin-bottom:0.4rem;
+    color:var(--ink);
+  }
+  .achieve-card p{
+    font-size:0.95rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* ===== FUN FACTS ===== */
+  .facts-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1rem;
+  }
+  .fact{
+    background:var(--cream);
+    border-radius:16px;
+    padding:1.3rem 1.4rem;
+    display:flex;
+    gap:0.8rem;
+    align-items:flex-start;
+    box-shadow:0 4px 12px rgba(63,74,55,0.07);
+  }
+  .fact .fact-icon{
+    font-size:1.4rem;
+    flex-shrink:0;
+  }
+  .fact p{margin:0; color:var(--ink-soft); font-size:0.95rem;}
+
+  .color-swatches{
+    display:flex;
+    gap:0.7rem;
+    margin-top:0.6rem;
+  }
+  .swatch{
+    width:28px; height:28px;
+    border-radius:50%;
+    border:2px solid var(--cream);
+    box-shadow:0 0 0 1px rgba(0,0,0,0.05);
+  }
+
+  /* ===== SKILLS / BOOKS ===== */
+  .book-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.6rem;
+    margin-top:1rem;
+  }
+  .book-chip{
+    background:var(--sage-pale);
+    color:var(--ink);
+    padding:0.45rem 1rem;
+    border-radius:999px;
+    font-size:0.88rem;
+    font-weight:500;
+  }
+
+  .interests-list{
+    list-style:none;
+    margin-top:1rem;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:0.7rem;
+  }
+  .interests-list li{
+    background:var(--sage-pale);
+    border-radius:12px;
+    padding:0.7rem 1rem;
+    font-size:0.95rem;
+    font-weight:500;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-card{
+    text-align:center;
+    background:linear-gradient(135deg, var(--pink) 0%, var(--sage-pale) 100%);
+    border-radius:24px;
+    padding:3rem 2rem;
+  }
+  .contact-card h2{color:var(--ink); margin-bottom:0.6rem;}
+  .contact-card p{color:var(--ink-soft); margin-bottom:1.4rem;}
+  .contact-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    background:var(--ink);
+    color:var(--cream);
+    padding:0.85rem 1.8rem;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:1rem;
+    transition:transform 0.2s, background 0.2s;
+  }
+  .contact-btn:hover{
+    background:var(--pink-deep);
+    transform:translateY(-2px);
+    color:var(--ink);
+  }
+
+  footer{
+    text-align:center;
+    padding:2rem 6%;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:760px){
+    .nav-links{
+      position:absolute;
+      top:100%;
+      left:0;
+      right:0;
+      background:var(--sage);
+      flex-direction:column;
+      gap:0;
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.3s ease;
+      border-bottom:2px solid var(--sage-deep);
+    }
+    .nav-links.open{max-height:320px;}
+    .nav-links a{
+      padding:0.9rem 6%;
+      width:100%;
+      border-bottom:1px solid var(--sage-deep);
+      border-radius:0;
+    }
+    .nav-toggle{display:block;}
+
+    .achieve-grid, .facts-grid, .interests-list{
+      grid-template-columns:1fr;
+    }
+
+    section{padding:3rem 6%;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+
+  :focus-visible{
+    outline:3px solid var(--pink-deep);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Aaniya <span>Roy</span></div>
+  <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#facts">Fun Facts</a></li>
+    <li><a href="#skills">Skills &amp; Interests</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <span class="hero-emoji">🏡</span>
+    <h1>Hi, I'm <span class="accent">Aaniya</span> 🌿</h1>
+    <p>Welcome to my portfolio! I'm just a young, passionate girl who loves drama, reading, art, fashion and extravaganzas in general.</p>
+    <div class="hero-tags">
+      <span class="tag">🎭 Drama &amp; Performing</span>
+      <span class="tag">📚 Reading</span>
+      <span class="tag">🎨 Art</span>
+      <span class="tag">💃 Dance</span>
+      <span class="tag">👗 Fashion</span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-header">
+    <span class="icon">😊</span>
+    <h2>About Me</h2>
+  </div>
+  <div class="card">
+    <p>I'm ethnically Indian Bengali and I am religiously Hindu. You wouldn't believe that I'm a very patriotic little girl and I always try to represent my culture.</p>
+    <p>My core value is always loyalty to your friends and family — I cannot live without them. I also believe heavily in karma.</p>
+  </div>
+</section>
+
+<section id="achievements" class="alt">
+  <div class="section-header">
+    <span class="icon">🏆</span>
+    <h2>Achievements</h2>
+  </div>
+  <div class="card">
+    <p>I'm not just little miss creative — I have plenty of academic achievements too!</p>
+    <div class="achieve-grid">
+      <div class="achieve-card">
+        <h3>📖 Published Author</h3>
+        <p>Wrote my own book, "Me and My Crimes", on Bribooks.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>🏛️ Parliament Visit</h3>
+        <p>Visited Parliament after placing in the top 50 national winners of the Find Your Balance competition, supported by Google — at just age 7!</p>
+      </div>
+      <div class="achieve-card">
+        <h3>🎓 11+ Success</h3>
+        <p>Prepared for the 11+ for over 2 years, applied to 10 schools, and passed all 10.</p>
+      </div>
+      <div class="achieve-card">
+        <h3>🏊 Swimming — Stage 6</h3>
+        <p>Currently on stage 6 in swimming and constantly working to improve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="facts">
+  <div class="section-header">
+    <span class="icon">⭐</span>
+    <h2>Fun Facts</h2>
+  </div>
+  <div class="card">
+    <div class="facts-grid">
+      <div class="fact">
+        <span class="fact-icon">🙀</span>
+        <p>I'm a bit of a scaredy-cat! I have a few irrational fears — animals (mostly cats and dogs), balloons popping, heights, and the dark. My biggest fear is being alone.</p>
+      </div>
+      <div class="fact">
+        <span class="fact-icon">🦉</span>
+        <p>My Duolingo score is 15 and I'm on around a 140-day streak!</p>
+      </div>
+      <div class="fact">
+        <span class="fact-icon">🎮</span>
+        <p>I love Roblox and gaming.</p>
+      </div>
+      <div class="fact">
+        <span class="fact-icon">🎨</span>
+        <p>My favourite colours are sage and pastel pink.
+          <span class="color-swatches">
+            <span class="swatch" style="background:var(--sage);"></span>
+            <span class="swatch" style="background:var(--pink);"></span>
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="alt">
+  <div class="section-header">
+    <span class="icon">🌟</span>
+    <h2>Skills &amp; Interests</h2>
+  </div>
+  <div class="card">
+    <p>I enjoy dabbling in creative pursuits a lot — I draw and read in my free time. Some of my favourite books and series include:</p>
+    <div class="book-list">
+      <span class="book-chip">Our Sister Again</span>
+      <span class="book-chip">Aveline Jones</span>
+      <span class="book-chip">M.G. Khan books</span>
+      <span class="book-chip">David Baddiel books</span>
+      <span class="book-chip">The Girl, the Ghost &amp; the Lost Name</span>
+      <span class="book-chip">The London Eye Mystery</span>
+      <span class="book-chip">The Guggenheim Mystery</span>
+      <span class="book-chip">Boy in the Tower</span>
+      <span class="book-chip">Malamander</span>
+      <span class="book-chip">Agatha Oddly</span>
+      <span class="book-chip">Montgomery Bonbon</span>
+    </div>
+
+    <p style="margin-top:1.6rem;">I love drama and performing, which is why I got into a performing arts class on Saturdays (dance, drama and singing). My most recent role was Maid Marian in "Robin and the Sherwood Hoodies".</p>
+
+    <ul class="interests-list">
+      <li>💃 Traditional Indian dancing at cultural &amp; religious events</li>
+      <li>🎭 Performing arts: dance, drama &amp; singing</li>
+      <li>📿 Carrying on my mum's classical dance legacy</li>
+      <li>🙏 Religious Education &amp; Spanish — learning about other cultures</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-header">
+    <span class="icon">✉️</span>
+    <h2>Contact</h2>
+  </div>
+  <div class="contact-card">
+    <h2>Let's get in touch!</h2>
+    <p>Feel free to drop me a message — I'd love to hear from you.</p>
+    <a class="contact-btn" href="mailto:aaniyaroy09@gmail.com">📧 aaniyaroy09@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <p>🌿 Made with love by Aaniya Roy 🌸</p>
+</footer>
+
+</body>
+</html>
